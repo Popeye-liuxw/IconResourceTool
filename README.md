@@ -4,9 +4,9 @@
 
 ## 启动
 
-本次导出路径修复的最终版本：双击 `D:\MyCode\Catlab_rel_2.0\IconResourceTool\bin\Release\ExportPathFix\IconResourceTool.exe`。该版本单独输出，便于保留正在使用的旧窗口。
+本次导出路径修复的最终版本：双击 `D:\MyCode\IconResourceTool\bin\Release\ExportPathFix\IconResourceTool.exe`。该版本单独输出，便于保留正在使用的旧窗口。
 
-自行按下方命令执行普通 Release 构建时，输出为 `D:\MyCode\Catlab_rel_2.0\IconResourceTool\bin\Release\net8.0-windows\IconResourceTool.exe`。
+自行按下方命令执行普通 Release 构建时，输出为 `D:\MyCode\IconResourceTool\bin\Release\net8.0-windows\IconResourceTool.exe`。
 
 运行需要 Windows x64 和 .NET 8 Desktop Runtime。本机已安装。复制工具到其他目录时，保留同目录的 DLL、JSON 文件及语言目录，不要只复制 exe。
 
@@ -14,7 +14,7 @@
 
 ## 单张替换
 
-1. 点击“打开资源”，选择 `D:\MyCode\Catlab_rel_2.0\Catlab\FcForms\FcMainForm.resx`。
+1. 点击“打开资源”，选择 `D:\MyCode\Catlab\FcForms\FcMainForm.resx`。
 2. 在搜索框输入 `barBtnShortcutOpen`，选中该项。
 3. 点击“替换选中”，选择新 SVG。单张替换不要求文件名与资源名相同。
 4. 对比左右预览；可切换深色背景检查边缘、透明度和颜色。
@@ -53,17 +53,17 @@
 
 ## 构建
 
-在 Visual Studio 中单独打开 `D:\MyCode\Catlab_rel_2.0\IconResourceTool\IconResourceTool.sln`，选择 Release 构建。
+在 Visual Studio 中单独打开 `D:\MyCode\IconResourceTool\IconResourceTool.sln`，选择 Release 构建。
 
 或在 PowerShell 中执行：
 
 ```powershell
-Set-Location 'D:\MyCode\Catlab_rel_2.0\IconResourceTool'
+Set-Location 'D:\MyCode\IconResourceTool'
 dotnet restore IconResourceTool.csproj --configfile NuGet.Config
 dotnet build IconResourceTool.sln -c Release --no-restore
 ```
 
-工程没有 NuGet 包依赖。默认引用 `D:\MyCode\Catlab_rel_2.0\AutoSim\bin\Debug` 中的 `DevExpress.Data.v24.1.dll` 和 `DevExpress.Drawing.v24.1.dll`。如依赖移到其他目录，可用 `-p:DevExpressAssemblyPath=实际目录` 指定。生成结果位于独立工程自己的 `bin`，不会写入 AutoSim 输出目录。
+工程没有 NuGet 包依赖。默认引用 `D:\MyCode\AutoSim\bin\Debug` 中的 `DevExpress.Data.v24.1.dll` 和 `DevExpress.Drawing.v24.1.dll`。如依赖移到其他目录，可用 `-p:DevExpressAssemblyPath=实际目录` 指定。生成结果位于独立工程自己的 `bin`，不会写入 AutoSim 输出目录。
 
 本工程自己的 `Directory.Build.props/targets` 用于隔离上级工程构建配置；现有 `Catlab.sln` 及上级配置没有修改。
 
@@ -72,8 +72,8 @@ dotnet build IconResourceTool.sln -c Release --no-restore
 内置自检只在输出目录创建测试副本，不写原始资源或 Designer：
 
 ```powershell
-Set-Location 'D:\MyCode\Catlab_rel_2.0\IconResourceTool'
-dotnet bin\Release\net8.0-windows\IconResourceTool.dll --self-test 'D:\MyCode\Catlab_rel_2.0\Catlab\FcForms\FcMainForm.resx' 'D:\MyCode\Catlab_rel_2.0\IconResourceTool\Verification\runs'
+Set-Location 'D:\MyCode\IconResourceTool'
+dotnet bin\Release\net8.0-windows\IconResourceTool.dll --self-test 'D:\MyCode\Catlab\FcForms\FcMainForm.resx' 'D:\MyCode\IconResourceTool\Verification\runs'
 ```
 
 报告写入 `Verification\runs\report.txt`。每次测试创建独立副本子目录，覆盖图标渲染与往返、精确保字节替换、多种编码、备份、外部修改冲突、错误图像、重复导入和导出覆盖保护。测试副本已排除在编译资源之外。
