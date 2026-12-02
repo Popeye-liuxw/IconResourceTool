@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Verification\runs\**</DefaultItemExcludes>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>false</SelfContained>
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <DevExpressAssemblyPath Condition="'$(DevExpressAssemblyPath)' == ''">$(MSBuildProjectDirectory)\..\AutoSim\bin\Debug</DevExpressAssemblyPath>
+    <RestoreConfigFile>$(MSBuildProjectDirectory)\NuGet.Config</RestoreConfigFile>
+    <RestorePackagesPath>$(MSBuildProjectDirectory)\obj\packages</RestorePackagesPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.Data.v24.1">
+      <HintPath>$(DevExpressAssemblyPath)\DevExpress.Data.v24.1.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v24.1">
+      <HintPath>$(DevExpressAssemblyPath)\DevExpress.Drawing.v24.1.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckDevExpressAssemblies" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DevExpressAssemblyPath)\DevExpress.Data.v24.1.dll') or !Exists('$(DevExpressAssemblyPath)\DevExpress.Drawing.v24.1.dll')"
+           Text="缺少 DevExpress 24.1.17 DLL。请通过 -p:DevExpressAssemblyPath=目录 指定现有 DLL 所在目录。" />
+  </Target>
+</Project>
