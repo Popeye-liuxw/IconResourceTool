@@ -5,6 +5,9 @@
     <Compile Update="UI\ExportDialog.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="UI\IconPreview.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="UI\ImportReviewDialog.cs">
       <SubType>Form</SubType>
     </Compile>
